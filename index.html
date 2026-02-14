@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>رمضان كريم — حاتم أبو علي</title>
+
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f5f9ff;
+            direction: rtl;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: rgb(0, 24, 204);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #dad6ff;
+            padding: 10px;
+        }
+
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #eeeeee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌙 رمضان كريم — حاتم أبو علي</h1>
+    <p style="text-align:center;font-size:20px;color:#0099aa;">
+        كل عام وأنتم بخير وصحة وسعادة ✨ رمضان كريم 🌙
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>اليوم</th>
+                <th>رمضان</th>
+                <th>فجر</th>
+                <th>ضحى</th>
+                <th>ظهر</th>
+                <th>عصر</th>
+                <th>مغرب</th>
+                <th>عشاء</th>
+            </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+    </table>
+
+    <script>
+
+        const prayerTimes = [
+            { day: "الأربعاء", ramadan: 1, fajr: "4:53", dhuhr: "11:54", asr: "3:09", maghrib: "5:34", isha: "7:34" },
+            { day: "الخميس", ramadan: 2, fajr: "4:52", dhuhr: "11:53", asr: "3:09", maghrib: "5:35", isha: "7:35" },
+            { day: "الجمعة", ramadan: 3, fajr: "4:51", dhuhr: "11:53", asr: "3:10", maghrib: "5:36", isha: "7:36" },
+            { day: "السبت", ramadan: 4, fajr: "4:51", dhuhr: "11:53", asr: "3:10", maghrib: "5:36", isha: "7:36" },
+            { day: "الأحد", ramadan: 5, fajr: "4:51", dhuhr: "11:53", asr: "3:10", maghrib: "5:36", isha: "7:36" },
+            { day: "الاثنين", ramadan: 6, fajr: "4:49", dhur: "11:53", asr: "3:10", maghrib: "5:37", isha: "7:37" },
+            { day: "الثلاثاء", ramadan: 7, fajr: "4:48", dhur: "11:53", asr: "3:11", maghrib: "5:38", isha: "7:38" },
+            { day: "الاربعاء", ramadan: 8, fajr: "4:47", dhur: "11:53", asr: "3:11", maghrib: "5:39", isha: "7:39" },
+            { day: "الخميس", ramadan: 9, fajr: "4:46", dhur: "11:53", asr: "3:11", maghrib: "5:39", isha: "7:39" },
+            { day: "الجمعة", ramadan: 10, fajr: "4:46", dhur: "11:52", asr: "3:12", maghrib: "5:40", isha: "7:40" },
+            { day: "السبت", ramadan: 11, fajr: "4:45", dhur: "11:52", asr: "3:12", maghrib: "5:40", isha: "7:40" },
+            { day: "الاحد", ramadan: 12, fajr: "4:44", dhur: "11:52", asr: "3:12", maghrib: "5:41", isha: "7:41" },
+            { day: "الاثنين", ramadan: 13, fajr: "4:43", dhur: "11:52", asr: "3:12", maghrib: "5:42", isha: "7:42" },
+            { day: "الثلاثاء", ramadan: 14, fajr: "4:42", dhur: "11:52", asr: "3:12", maghrib: "5:42", isha: "7:42" },
+            { day: "الاربعاء", ramadan: 15, fajr: "4:41", dhur: "11:51", asr: "3:13", maghrib: "5:43", isha: "7:43" },
+            { day: "الخميس", ramadan: 16, fajr: "4:40", dhur: "11:51", asr: "3:13", maghrib: "5:43", isha: "7:43" },
+            { day: "الجمعة", ramadan: 17, fajr: "4:39", dhur: "11:51", asr: "3:13", maghrib: "5:44", isha: "7:44" },
+            { day: "السبت", ramadan: 18, fajr: "4:38", dhur: "11:51", asr: "3:13", maghrib: "5:44", isha: "7:44" },
+            { day: "الاحد", ramadan: 19, fajr: "4:37", dhur: "11:50", asr: "3:13", maghrib: "5:45", isha: "7:45" },
+            { day: "الاثنين", ramadan: 20, fajr: "4:36", dhur: "11:50", asr: "3:13", maghrib: "5:45", isha: "7:45" },
+            { day: "الثلاثاء", ramadan: 21, fajr: "4:35", dhur: "11:50", asr: "3:13", maghrib: "5:46", isha: "7:46" },
+            { day: "الاربعاء", ramadan: 22, fajr: "4:34", dhur: "11:50", asr: "3:14", maghrib: "5:46", isha: "7:46" },
+            { day: "الخميس", ramadan: 23, fajr: "4:33", dhur: "11:49", asr: "3:14", maghrib: "5:47", isha: "7:47" },
+            { day: "الجمعة", ramadan: 24, fajr: "4:32", dhur: "11:49", asr: "3:14", maghrib: "5:47", isha: "7:47" },
+            { day: "السبت", ramadan: 25, fajr: "4:31", dhur: "11:49", asr: "3:14", maghrib: "5:48", isha: "7:48" },
+            { day: "الاحد", ramadan: 26, fajr: "4:30", dhur: "11:49", asr: "3:14", maghrib: "5:48", isha: "7:48" },
+            { day: "الاثنين", ramadan: 27, fajr: "4:29", dhur: "11:48", asr: "3:14", maghrib: "5:49", isha: "7:49" },
+            { day: "الثلاثاء", ramadan: 28, fajr: "4:27", dhur: "11:48", asr: "3:14", maghrib: "5:49", isha: "7:49" },
+            { day: "الاربعاء", ramadan: 29, fajr: "4:26", dhur: "11:48", asr: "3:14", maghrib: "5:50", isha: "7:50" },
+            { day: "الخميس", ramadan: 30, fajr: "4:25", dhur: "11:47", asr: "3:14", maghrib: "5:50", isha: "7:50" },
+        ];
+
+        const tbody = document.getElementById("rows");
+
+        prayerTimes.forEach(p => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+<td>${p.day}</td>
+<td>${p.ramadan}</td>
+<td>${p.fajr}</td>
+<td>${p.duha}</td>
+<td>${p.dhuhr}</td>
+<td>${p.asr}</td>
+<td>${p.maghrib}</td>
+<td>${p.isha}</td>
+`;
+            tbody.appendChild(tr);
+        });
+
+    </script>
+
+</body>
+
+</html>
